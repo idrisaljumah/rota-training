@@ -251,3 +251,7 @@ html[data-theme="dark"] td.duty-cell.td-cov { background-color: #134e4a !importa
 html[data-theme="dark"] td.duty-cell.td-cov[data-host]::after { color: #99f6e4; }
 html[data-theme="dark"] td.p2-host-out { background-color: #334155 !important; }
 .p2-field[hidden] { display: none !important; }
+
+/* Help: in the bar for Clear View, in the settings menu for Full Mode. */
+body:not(.p2-clear-view) #p2BtnHelp { display: none; }
+.p2-help-link { display: block; margin-top: 10px; padding: 12px; text-align: center; text-decoration: none; }

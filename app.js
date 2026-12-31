@@ -637,9 +637,6 @@ async function openProfileModal() {
       </button>
     </div>
 
-    <a class="btn btn-outline" id="btnTraining" href="/rota-training/handout.html" style="width:100%;margin-bottom:10px;text-align:center">🎓 ${ar ? 'التدريب' : 'Training'}</a>
-    <a class="btn btn-outline" id="btnPractice" target="_blank" rel="noopener" href="https://idrisaljumah.github.io/rota-training/?role=${u.is_developer ? 'all' : ['', 'directorate', 'coordinator', 'incharge', 'nurse'][u.tier]}" style="width:100%;margin-bottom:10px;text-align:center">🖐️ ${ar ? 'تدريب عملي (بيانات تجريبية)' : 'Hands-on demo (sample data)'}</a>
-
     <details class="acc-collapse">
       <summary>🔑 ${ar ? 'تغيير كلمة المرور الاحتياطية' : 'Change Password'}</summary>
       <div class="acc-collapse-body">
@@ -667,6 +664,14 @@ async function openProfileModal() {
            </details>`
         : ''
     }
+
+    <details class="acc-collapse" id="helpBox">
+      <summary>❓ ${ar ? 'المساعدة والتدريب' : 'Help & Training'}</summary>
+      <div class="acc-collapse-body">
+        <a class="btn btn-outline" id="btnTraining" href="/rota-training/handout.html" style="width:100%;margin-bottom:8px">🎓 ${ar ? 'شرح مصوّر حسب دورك' : 'Picture guide for your role'}</a>
+        <a class="btn btn-outline" id="btnPractice" target="_blank" rel="noopener" href="/rota-training/" style="width:100%">🖐️ ${ar ? 'تدريب عملي (بيانات تجريبية)' : 'Hands-on demo (sample data)'}</a>
+      </div>
+    </details>
   `);
 
   document.getElementById('btnCloseModal').onclick = closeModal;
@@ -1100,7 +1105,8 @@ function execIcon(name, size = 20) {
     users: '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m8-10a4 4 0 100-8 4 4 0 000 8zm14 10v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
     audit: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
     nurse: '<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m8-10a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-    hospital: '<rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v8M8 13h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    hospital: '<rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M14.3 9.4A4 4 0 1 0 14.3 16.6A3.65 3.65 0 0 1 14.3 9.4Z" fill="currentColor"/>',
+    crescent: '<path d="M16.5 5A8 8 0 1 0 16.5 19A7.1 7.1 0 0 1 16.5 5Z" fill="currentColor"/>',
     coverage: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     ot: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     alerts: '<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4m0 4h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -1804,7 +1810,7 @@ function initDhofarMap(containerEl, mapInstitutions, { focusWilayat = '', focusI
   for (const inst of mapInstitutions || []) {
     if (inst.lat == null || inst.lng == null) continue;
 
-    const iconEmoji = inst.instType === 'hospital' ? '🏥' : inst.instType === 'polyclinic' ? '🩺' : '✚';
+    const iconEmoji = inst.instType === 'hospital' ? execIcon('hospital', 18) : inst.instType === 'polyclinic' ? '🩺' : execIcon('crescent', 18);
     let pinStatus = inst.status || 'idle';
     if (state.mapMode === 'leave') {
       pinStatus =

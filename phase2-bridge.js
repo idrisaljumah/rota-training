@@ -65,6 +65,24 @@
   btnCodes.type = 'button';
   btnCodes.className = 'p2-bar-btn';
 
+  // Clear View has no settings menu, so Help sits in the bar there; Full Mode has it in the ⚙ menu.
+  const btnHelp = document.createElement('button');
+  btnHelp.id = 'p2BtnHelp';
+  btnHelp.type = 'button';
+  btnHelp.className = 'p2-bar-btn';
+  const menuHelp = document.createElement('button');
+  menuHelp.id = 'p2MenuHelp';
+  menuHelp.type = 'button';
+  menuHelp.className = 'menu-item';
+  btnHelp.onclick = menuHelp.onclick = () => {
+    const ar = isAr();
+    window.closeSettings?.();
+    openModal(ar ? '❓ المساعدة والتدريب' : '❓ Help & Training').innerHTML = `
+      <a class="btn btn-outline p2-help-link" target="_blank" rel="noopener" href="/rota-training/handout.html">🎓 ${ar ? 'شرح مصوّر حسب دورك' : 'Picture guide for your role'}</a>
+      <a class="btn btn-outline p2-help-link" target="_blank" rel="noopener" href="/rota-training/">🖐️ ${ar ? 'تدريب عملي (بيانات تجريبية)' : 'Hands-on demo (sample data)'}</a>`;
+  };
+  document.getElementById('settingsMenu')?.prepend(menuHelp);
+
   const btnPrint = document.createElement('button');
   btnPrint.id = 'p2BtnPrint';
   btnPrint.type = 'button';
@@ -109,6 +127,7 @@
     btnPrint,
     btnLang,
     btnTheme,
+    btnHelp,
     syncStatus,
     saveNowBtn
   );
@@ -156,6 +175,7 @@
     btnCover.textContent = ar ? '🔁 تغطية (COV)' : '🔁 Covering (COV)';
     if (btnPaste) btnPaste.textContent = ar ? '📋 إضافة قائمة' : '📋 Add a list';
     btnCodes.textContent = ar ? '📘 الرموز' : '📘 Codes';
+    btnHelp.textContent = menuHelp.textContent = ar ? '❓ المساعدة' : '❓ Help';
     btnPrint.textContent = ar ? '🖨️ طباعة' : '🖨️ Print';
     btnLang.textContent = ar ? 'English' : 'العربية';
     btnTheme.textContent = dark ? (ar ? '☀️ فاتح' : '☀️ Light') : ar ? '🌙 داكن' : '🌙 Dark';
