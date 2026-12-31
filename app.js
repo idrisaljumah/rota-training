@@ -2894,7 +2894,7 @@ async function renderTier2() {
 async function renderTier3() {
   const root = tierRoot();
   if (!state.user.ward_id) {
-    root.innerHTML = `<div class="card"><div class="alert alert-info">No ward is assigned to your account yet.</div></div>`;
+    root.innerHTML = noUnitHtml();
     return;
   }
   const [dash, wf, pwResets] = await Promise.all([
@@ -3658,6 +3658,13 @@ function soStatusOfCode(code) {
 state.page = sessionStorage.getItem('p2_page') || 'staffing';
 state.so = { date: '', wilayat: '', institutionId: '', wardId: '', q: '', job: '', status: '', sort: 'unit', dir: 1, unitView: 'chart', groupBy: 'institution' };
 state.needs = {};
+
+function noUnitHtml() {
+  return `<div class="card"><div class="alert alert-info">${tx(
+    'Your account works, but it is not linked to a rota unit yet, so there is no rota to open. Ask the Nursing Directorate to link your account, and give them your Staff Number and health institution.',
+    'حسابك يعمل، لكنه غير مرتبط بجدول أي وحدة بعد، لذلك لا يوجد جدول لفتحه. اطلب من دائرة التمريض ربط حسابك، مع ذكر رقمك الوظيفي ومؤسستك الصحية.'
+  )}</div></div>`;
+}
 
 function tierRoot() {
   return document.getElementById('shellMain') || document.getElementById('appRoot');
@@ -4748,11 +4755,15 @@ async function renderApp() {
   if (state.user.tier <= 3) {
     // One shared frame for Tiers 1–3: menu + the selected page.
     renderShell();
-    if (state.page === 'staffing') await renderStaffing(tierRoot());
+    if (state.user.tier === 3 && !state.user.ward_id) tierRoot().innerHTML = noUnitHtml();
+    else if (state.page === 'staffing') await renderStaffing(tierRoot());
     else if (state.user.tier === 1) await renderTier1();
     else if (state.user.tier === 2) await renderTier2();
     else await renderTier3();
-  } else await renderPersonalScheduleSection(document.getElementById('appRoot'), renderApp);
+  } else {
+    await renderPersonalScheduleSection(document.getElementById('appRoot'), renderApp);
+    if (!state.user.ward_id) document.getElementById('appRoot').insertAdjacentHTML('afterbegin', noUnitHtml());
+  }
 
   if (state.resetBanner) {
     const root = document.getElementById('appRoot');

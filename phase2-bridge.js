@@ -7,6 +7,17 @@
   /* global state:writable, LANG:writable */
   let serverVersion = null; // wards.updated_at of the copy this tab was built on
 
+  // `leaves` is the record; alStart/alReturn only repeat its next leave. Phase 1 turned that repeat back into
+  // an AL, so a deleted leave returned at once and a Study Leave gained an AL over the same dates.
+  const origNormalizeLeaves = window.normalizeStaffLeaves;
+  window.normalizeStaffLeaves = function (st) {
+    if (!st || !Array.isArray(st.leaves)) return origNormalizeLeaves(st);
+    st.alStart = st.alReturn = '';
+    const leaves = origNormalizeLeaves(st);
+    st.alHistory = []; // now part of `leaves`
+    return leaves;
+  };
+
   // Apply persisted Light/Dark theme before paint
   const savedTheme = localStorage.getItem('dhofar_theme') || 'light';
   document.documentElement.dataset.theme = savedTheme;
